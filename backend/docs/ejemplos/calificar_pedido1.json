@@ -1,0 +1,257 @@
+{
+  "casos": [
+    {
+      "caso_id": 2,
+      "ordenes": []
+    },
+    {
+      "caso_id": 3,
+      "ordenes": []
+    },
+    {
+      "caso_id": 4,
+      "ordenes": [
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "intercambiar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "comparar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "comparar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "intercambiar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "comparar",
+          "i": 3,
+          "j": 4
+        },
+        {
+          "op": "intercambiar",
+          "i": 3,
+          "j": 4
+        },
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "comparar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "intercambiar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "comparar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "intercambiar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "comparar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "intercambiar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        }
+      ]
+    },
+    {
+      "caso_id": 5,
+      "ordenes": [
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "comparar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "comparar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "comparar",
+          "i": 3,
+          "j": 4
+        },
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "comparar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "comparar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "comparar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        }
+      ]
+    },
+    {
+      "caso_id": 6,
+      "ordenes": [
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "intercambiar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "comparar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "intercambiar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "comparar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "intercambiar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "comparar",
+          "i": 3,
+          "j": 4
+        },
+        {
+          "op": "intercambiar",
+          "i": 3,
+          "j": 4
+        },
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "intercambiar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "comparar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "intercambiar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "comparar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "intercambiar",
+          "i": 2,
+          "j": 3
+        },
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "intercambiar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "comparar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "intercambiar",
+          "i": 1,
+          "j": 2
+        },
+        {
+          "op": "comparar",
+          "i": 0,
+          "j": 1
+        },
+        {
+          "op": "intercambiar",
+          "i": 0,
+          "j": 1
+        }
+      ]
+    }
+  ]
+}
