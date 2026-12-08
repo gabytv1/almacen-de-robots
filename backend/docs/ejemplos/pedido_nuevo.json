@@ -1,0 +1,29 @@
+{
+  "cliente": "Carla",
+  "oficio": "Zapatería",
+  "historia": "Los zapatos están mezclados por tallas.",
+  "mision": "Ordena los zapatos de menor a mayor talla.",
+  "etapa": "aprendiz",
+  "algoritmo": "burbuja",
+  "codigo_inicial": "function ordenar(robot) {\n  const n = robot.cantidad();\n  // Escribe aquí tu solución\n}",
+  "funciones_permitidas": [
+    "cantidad",
+    "comparar",
+    "intercambiar"
+  ],
+  "cajas": [
+    6,
+    3,
+    5,
+    2,
+    4
+  ],
+  "pistas": [
+    "Compara cada zapato con el de su derecha.",
+    "Usa robot.comparar y robot.intercambiar con posiciones vecinas.",
+    "if (robot.comparar(j, j + 1) > 0) {"
+  ],
+  "tips": {
+    "vacio": "Si no hay zapatos, no hay nada que comparar."
+  }
+}
