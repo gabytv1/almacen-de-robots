@@ -100,6 +100,3 @@ backend/app/
 └── Services/           SimuladorAlmacen, GeneradorReferencia, GeneradorCasos, CalculadoraEstrellas, DesbloqueoPedidos
 ```
 
-### Nota sobre la base de datos
-
-Las pruebas se ejecutaron con SQLite. Las migraciones usan tipos estándar de Laravel (incluido `json`), por lo que deberían funcionar igual en MySQL 8, pero conviene correr `php artisan migrate --seed` en MySQL antes de la entrega.
