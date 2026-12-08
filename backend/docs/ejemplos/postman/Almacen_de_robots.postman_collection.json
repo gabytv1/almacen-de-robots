@@ -1,0 +1,861 @@
+{
+  "info": {
+    "name": "El almacén de robots (API)",
+    "_postman_id": "04980c7c-a7b6-4d5d-bb48-c593429f6c1f",
+    "description": "Colección del Avance 1 (backend). Primero ejecutar php artisan migrate --seed y php artisan serve. Orden sugerido: ingresar como jugador y docente, guardar un intento, calificarlo y consultar ranking y carrera.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "César Balladares: acceso e intentos",
+      "item": [
+        {
+          "name": "Ingresar como jugador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ingresar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ingresar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"ana_dev\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ingresar como docente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ingresar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ingresar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"profe_lp\",\n  \"soy_docente\": true,\n  \"clave_docente\": \"docente2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Guardar intento (pedido 1, 3 estrellas)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/1/intentos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "1",
+                "intentos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"function ordenar(robot) {\\n  const n = robot.cantidad();\\n  for (let i = 0; i < n - 1; i++) {\\n    for (let j = 0; j < n - 1 - i; j++) {\\n      if (robot.comparar(j, j + 1) > 0) {\\n        robot.intercambiar(j, j + 1);\\n      }\\n    }\\n  }\\n}\",\n  \"ordenes\": [\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Guarda el intento y cuenta las órdenes en el servidor. Deja el id en {{intento_id}}."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r.intento) { pm.collectionVariables.set(\"intento_id\", r.intento.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guardar intento (pedido 2, error de índice)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/2/intentos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "2",
+                "intentos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"function ordenar(robot) {\\n  const n = robot.cantidad();\\n  for (let i = 0; i < n - 1; i++) {\\n    for (let j = 0; j < n; j++) {\\n      if (robot.comparar(j, j + 1) > 0) {\\n        robot.intercambiar(j, j + 1);\\n      }\\n    }\\n  }\\n}\",\n  \"ordenes\": [\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 4,\n      \"j\": 5\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Usa \"n\" en el bucle: falla en la orden 8 con un error de índice."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r.intento) { pm.collectionVariables.set(\"intento_id\", r.intento.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guardar intento (pedido 2, 22 órdenes)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/2/intentos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "2",
+                "intentos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"function ordenar(robot) {\\n  const n = robot.cantidad();\\n  for (let i = 0; i < n - 1; i++) {\\n    for (let j = 0; j < n - 1; j++) {\\n      if (robot.comparar(j, j + 1) > 0) {\\n        robot.intercambiar(j, j + 1);\\n      }\\n    }\\n  }\\n}\",\n  \"ordenes\": [\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 3,\n      \"j\": 4\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r.intento) { pm.collectionVariables.set(\"intento_id\", r.intento.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guardar intento (pedido 2, 16 órdenes)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/2/intentos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "2",
+                "intentos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"function ordenar(robot) {\\n  const n = robot.cantidad();\\n  for (let i = 0; i < n - 1; i++) {\\n    for (let j = 0; j < n - 1 - i; j++) {\\n      if (robot.comparar(j, j + 1) > 0) {\\n        robot.intercambiar(j, j + 1);\\n      }\\n    }\\n  }\\n}\",\n  \"ordenes\": [\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 3,\n      \"j\": 4\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 2,\n      \"j\": 3\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"intercambiar\",\n      \"i\": 0,\n      \"j\": 1\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 1,\n      \"j\": 2\n    },\n    {\n      \"op\": \"comparar\",\n      \"i\": 0,\n      \"j\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r.intento) { pm.collectionVariables.set(\"intento_id\", r.intento.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reporte de intentos del pedido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/2/intentos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "2",
+                "intentos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle de un intento",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/intentos/{{intento_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "intentos",
+                "{{intento_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Fátima Torres: pedidos, pistas y tips",
+      "item": [
+        {
+          "name": "Lista de pedidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver un pedido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar pedido (docente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{docente}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"Carla\",\n  \"oficio\": \"Zapatería\",\n  \"historia\": \"Los zapatos están mezclados por tallas.\",\n  \"mision\": \"Ordena los zapatos de menor a mayor talla.\",\n  \"etapa\": \"aprendiz\",\n  \"algoritmo\": \"burbuja\",\n  \"codigo_inicial\": \"function ordenar(robot) {\\n  const n = robot.cantidad();\\n  // Escribe aquí tu solución\\n}\",\n  \"funciones_permitidas\": [\n    \"cantidad\",\n    \"comparar\",\n    \"intercambiar\"\n  ],\n  \"cajas\": [\n    6,\n    3,\n    5,\n    2,\n    4\n  ],\n  \"pistas\": [\n    \"Compara cada zapato con el de su derecha.\",\n    \"Usa robot.comparar y robot.intercambiar con posiciones vecinas.\",\n    \"if (robot.comparar(j, j + 1) > 0) {\"\n  ],\n  \"tips\": {\n    \"vacio\": \"Si no hay zapatos, no hay nada que comparar.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Solo un docente. Con un jugador responde 403."
+          },
+          "response": []
+        },
+        {
+          "name": "Pistas ya vistas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/1/pistas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "1",
+                "pistas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Siguiente pista",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/1/pistas/siguiente",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "1",
+                "pistas",
+                "siguiente"
+              ]
+            },
+            "description": "La tercera pista responde 409 hasta enviar {\"confirmar\": true}."
+          },
+          "response": []
+        },
+        {
+          "name": "Siguiente pista (confirmando la tercera)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/1/pistas/siguiente",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "1",
+                "pistas",
+                "siguiente"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmar\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tip de un caso fallado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/2/casos/10/tip",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "2",
+                "casos",
+                "10",
+                "tip"
+              ]
+            },
+            "description": "Solo aparece si el último intento falló ese caso."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Elkin Salazar: calificación, ranking y carrera",
+      "item": [
+        {
+          "name": "Calificar intento (pedido 1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/intentos/{{intento_id}}/calificar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "intentos",
+                "{{intento_id}}",
+                "calificar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"casos\": [\n    {\n      \"caso_id\": 2,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 3,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 4,\n      \"ordenes\": [\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        }\n      ]\n    },\n    {\n      \"caso_id\": 5,\n      \"ordenes\": [\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        }\n      ]\n    },\n    {\n      \"caso_id\": 6,\n      \"ordenes\": [\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Usa el id del último intento guardado."
+          },
+          "response": []
+        },
+        {
+          "name": "Calificar intento (pedido 2, 22 órdenes, 1 estrella)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/intentos/{{intento_id}}/calificar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "intentos",
+                "{{intento_id}}",
+                "calificar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"casos\": [\n    {\n      \"caso_id\": 8,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 9,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 10,\n      \"ordenes\": [\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        }\n      ]\n    },\n    {\n      \"caso_id\": 11,\n      \"ordenes\": [\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        }\n      ]\n    },\n    {\n      \"caso_id\": 12,\n      \"ordenes\": [\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Calificar intento (pedido 2, 16 órdenes, 3 estrellas)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/intentos/{{intento_id}}/calificar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "intentos",
+                "{{intento_id}}",
+                "calificar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"casos\": [\n    {\n      \"caso_id\": 8,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 9,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 10,\n      \"ordenes\": [\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        }\n      ]\n    },\n    {\n      \"caso_id\": 11,\n      \"ordenes\": [\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        }\n      ]\n    },\n    {\n      \"caso_id\": 12,\n      \"ordenes\": [\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 3,\n          \"j\": 4\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 2,\n          \"j\": 3\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 1,\n          \"j\": 2\n        },\n        {\n          \"op\": \"comparar\",\n          \"i\": 0,\n          \"j\": 1\n        },\n        {\n          \"op\": \"intercambiar\",\n          \"i\": 0,\n          \"j\": 1\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Calificar intento (pedido 2, casos fallados con tips)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/intentos/{{intento_id}}/calificar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "intentos",
+                "{{intento_id}}",
+                "calificar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"casos\": [\n    {\n      \"caso_id\": 8,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 9,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 10,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 11,\n      \"ordenes\": []\n    },\n    {\n      \"caso_id\": 12,\n      \"ordenes\": []\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ranking global",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ranking",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ranking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ranking de un pedido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ranking?alcance=pedido&pedido=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ranking"
+              ],
+              "query": [
+                {
+                  "key": "alcance",
+                  "value": "pedido"
+                },
+                {
+                  "key": "pedido",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Carrera contra la referencia",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Usuario",
+                "value": "{{usuario}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pedidos/2/carrera",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pedidos",
+                "2",
+                "carrera"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "usuario",
+      "value": "ana_dev"
+    },
+    {
+      "key": "docente",
+      "value": "profe_lp"
+    },
+    {
+      "key": "intento_id",
+      "value": "1"
+    }
+  ]
+}
