@@ -1,0 +1,45 @@
+{
+  "codigo": "function ordenar(robot) {\n  const n = robot.cantidad();\n  for (let i = 0; i < n - 1; i++) {\n    for (let j = 0; j < n; j++) {\n      if (robot.comparar(j, j + 1) > 0) {\n        robot.intercambiar(j, j + 1);\n      }\n    }\n  }\n}",
+  "ordenes": [
+    {
+      "op": "comparar",
+      "i": 0,
+      "j": 1
+    },
+    {
+      "op": "intercambiar",
+      "i": 0,
+      "j": 1
+    },
+    {
+      "op": "comparar",
+      "i": 1,
+      "j": 2
+    },
+    {
+      "op": "comparar",
+      "i": 2,
+      "j": 3
+    },
+    {
+      "op": "intercambiar",
+      "i": 2,
+      "j": 3
+    },
+    {
+      "op": "comparar",
+      "i": 3,
+      "j": 4
+    },
+    {
+      "op": "intercambiar",
+      "i": 3,
+      "j": 4
+    },
+    {
+      "op": "comparar",
+      "i": 4,
+      "j": 5
+    }
+  ]
+}
