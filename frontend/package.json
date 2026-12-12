@@ -1,0 +1,16 @@
+{
+  "name": "almacen-de-robots-frontend",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Frontend de El almacén de robots (TypeScript, Web Worker y Canvas)",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test \"dist/pruebas/*.test.js\"",
+    "start": "tsc && node servidor.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.0"
+  }
+}
