@@ -11,8 +11,21 @@ Proyecto final de la materia **Lenguajes de Programación (LP)**, PAO II - 2026.
 ```
 almacen-de-robots/
 ├── backend/     API REST en Laravel 12 (PHP 8.2 o superior) con MySQL   <- Avance 1
-└── frontend/    Interfaz en TypeScript (se agregará en el siguiente avance)
+└── frontend/    Interfaz en TypeScript con Web Worker y Canvas               <- Avance 2
 ```
+
+## Avance 2: Frontend
+
+Interfaz en TypeScript (sin frameworks) con las pantallas del prototipo. El código del jugador corre en un **Web Worker** con batería, y el robot grúa lo ejecuta animado en un **Canvas**. Por defecto usa datos de ejemplo dentro del navegador, y con `?api=http://127.0.0.1:8000` se conecta al backend (esa conexión aún no se probó). El repositorio sigue siendo uno solo: el frontend vive en la carpeta `frontend/`, al lado de `backend/`.
+
+```bash
+cd frontend
+npm install
+npm start        # abre http://localhost:5173
+npm test         # compila y corre las 41 pruebas
+```
+
+Detalles, organización por responsable y lo que queda pendiente (CodeMirror y Vite) en [`frontend/README.md`](frontend/README.md).
 
 ## Avance 1: Backend
 
@@ -99,4 +112,3 @@ backend/app/
 ├── Models/             Usuario, Pedido, CasoPrueba, Pista, PistaVista, Intento, Progreso
 └── Services/           SimuladorAlmacen, GeneradorReferencia, GeneradorCasos, CalculadoraEstrellas, DesbloqueoPedidos
 ```
-
